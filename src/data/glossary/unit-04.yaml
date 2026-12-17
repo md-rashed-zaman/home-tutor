@@ -1,0 +1,17 @@
+# Unit 4, My Home District (Days 8-9).
+district: { bn: "জেলা", say: "ডিস্ট্রিক্ট", pos: "noun", example: "Bangladesh has 64 districts." }
+division: { bn: "বিভাগ", say: "ডিভিশন", pos: "noun", example: "Sylhet district is in Sylhet Division." }
+upazila: { bn: "উপজেলা", say: "উপজেলা", pos: "noun", example: "Our school is in a small upazila town." }
+famous: { bn: "বিখ্যাত", say: "ফেমাস", pos: "adjective", example: "Cox's Bazar is famous for its long sea beach." }
+crop: { bn: "ফসল", say: "ক্রপ", pos: "noun", example: "Rice is the main crop in our district." }
+town: { bn: "শহর", say: "টাউন", pos: "noun", example: "My uncle works in a small town near Rajshahi." }
+map: { bn: "মানচিত্র, ম্যাপ", say: "ম্যাপ", pos: "noun", example: "Find Dhaka on the map of Bangladesh." }
+travel: { bn: "ভ্রমণ করা, যাতায়াত করা", say: "ট্রাভেল", pos: "verb", example: "We travel to our village by train." }
+bridge: { bn: "সেতু", say: "ব্রিজ", pos: "noun", example: "There is a long bridge over the Jamuna." }
+field: { bn: "মাঠ, খেত", say: "ফিল্ড", pos: "noun", example: "The children play cricket in the field." }
+hill: { bn: "পাহাড়, টিলা", say: "হিল", pos: "noun", example: "There are tea gardens on the hills of Sylhet." }
+factory: { bn: "কারখানা", say: "ফ্যাক্টরি", pos: "noun", example: "My uncle works in a garment factory." }
+mosque: { bn: "মসজিদ", say: "মস্ক", pos: "noun", example: "There is a big mosque near our school." }
+temple: { bn: "মন্দির", say: "টেম্পল", pos: "noun", example: "There is an old temple beside the river." }
+station: { bn: "স্টেশন", say: "স্টেশন", pos: "noun", example: "We waited at the railway station for an hour." }
+tourist: { bn: "পর্যটক", say: "ট্যুরিস্ট", pos: "noun", example: "Many tourists visit Cox's Bazar in winter." }

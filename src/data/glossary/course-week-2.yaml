@@ -1,0 +1,36 @@
+# 1-month course, Week 2: My school and my day (sessions 5-8)
+# Session 5
+get up: { bn: "ঘুম থেকে ওঠা", say: "গেট আপ", pos: "phrasal verb", example: "I get up at six every day." }
+brush: { bn: "ব্রাশ করা, (দাঁত) মাজা", say: "ব্রাশ", pos: "verb", example: "I brush my teeth every morning." }
+wash: { bn: "ধোয়া", say: "ওয়াশ", pos: "verb", example: "We wash our hands before lunch." }
+breakfast: { bn: "সকালের নাশতা", say: "ব্রেকফাস্ট", pos: "noun", example: "We eat bread and eggs for breakfast." }
+tiffin: { bn: "টিফিন, স্কুলের বিরতির হালকা খাবার", say: "টিফিন", pos: "noun", example: "I eat my tiffin with my friends." }
+study: { bn: "পড়াশোনা করা", say: "স্টাডি", pos: "verb", example: "We study English and Maths at school." }
+go to bed: { bn: "ঘুমাতে যাওয়া", say: "গো টু বেড", pos: "phrase", example: "They go to bed at ten." }
+every day: { bn: "প্রতিদিন", say: "এভরি ডে", pos: "phrase", example: "I read a story every day." }
+# Session 6
+routine: { bn: "প্রতিদিনের কাজের নিয়ম, রুটিন", say: "রুটিন", pos: "noun", example: "My mother has a busy routine." }
+early: { bn: "সকাল সকাল, তাড়াতাড়ি", say: "আর্লি", pos: "adverb", example: "My father gets up early." }
+late: { bn: "দেরিতে", say: "লেট", pos: "adverb", example: "My uncle comes home late." }
+cook: { bn: "রান্না করা", say: "কুক", pos: "verb", example: "My grandmother cooks rice and dal." }
+sweep: { bn: "ঝাড়ু দেওয়া", say: "সুইপ", pos: "verb", example: "Rima sweeps the floor every morning." }
+feed: { bn: "খাওয়ানো, খাবার দেওয়া", say: "ফিড", pos: "verb", example: "She feeds the hens in the yard." }
+market: { bn: "বাজার", say: "মার্কেট", pos: "noun", example: "My father buys fish at the market." }
+office: { bn: "অফিস", say: "অফিস", pos: "noun", example: "My uncle works in an office in Dhaka." }
+# Session 7
+"o'clock": { bn: "ঠিক ...টা (মিনিট ছাড়া পুরো ঘণ্টা)", say: "ওক্লক", pos: "adverb", example: "School starts at nine o'clock." }
+half past: { bn: "সাড়ে ...টা (ঘণ্টার পর ত্রিশ মিনিট)", say: "হাফ পাস্ট", pos: "phrase", example: "I get up at half past six." }
+clock: { bn: "ঘড়ি (দেয়াল বা টেবিলের)", say: "ক্লক", pos: "noun", example: "The clock in our classroom is big and round." }
+week: { bn: "সপ্তাহ", say: "উইক", pos: "noun", example: "There are seven days in a week." }
+holiday: { bn: "ছুটির দিন", say: "হলিডে", pos: "noun", example: "Friday is a holiday." }
+Tuesday: { bn: "মঙ্গলবার", say: "টিউজডে", pos: "noun", example: "I have a drawing class on Tuesday." }
+Wednesday: { bn: "বুধবার", say: "ওয়েনজডে", pos: "noun", example: "We play football on Wednesday." }
+Thursday: { bn: "বৃহস্পতিবার", say: "থার্সডে", pos: "noun", example: "On Thursday, I visit my grandmother." }
+# Session 8
+daily: { bn: "প্রতিদিনের, দৈনিক", say: "ডেইলি", pos: "adjective", example: "Brushing my teeth is a daily job." }
+always: { bn: "সবসময়", say: "অলওয়েজ", pos: "adverb", example: "I always wash my hands before lunch." }
+usually: { bn: "সাধারণত", say: "ইউজুয়ালি", pos: "adverb", example: "We usually eat dinner at nine." }
+sometimes: { bn: "মাঝে মাঝে", say: "সামটাইমস", pos: "adverb", example: "My father sometimes cooks khichuri." }
+never: { bn: "কখনো না", say: "নেভার", pos: "adverb", example: "Rafi never goes to bed late." }
+then: { bn: "তারপর", say: "দেন", pos: "adverb", example: "I wash my face. Then I eat breakfast." }
+after that: { bn: "এরপর", say: "আফটার দ্যাট", pos: "phrase", example: "I do my homework. After that, I watch TV." }

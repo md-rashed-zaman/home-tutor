@@ -1,0 +1,26 @@
+# Unit 1, At the Library (Days 1-3). library and borrow live in common.yaml.
+# Day 1: level check spelling words
+teacher: { bn: "শিক্ষক", say: "টিচার", pos: "noun", example: "Our English teacher is very kind." }
+friend: { bn: "বন্ধু", say: "ফ্রেন্ড", pos: "noun", example: "Nusrat is my best friend." }
+family: { bn: "পরিবার", say: "ফ্যামিলি", pos: "noun", example: "There are five people in my family." }
+because: { bn: "কারণ", say: "বিকজ", pos: "conjunction", example: "I like the rain because it is cool." }
+beautiful: { bn: "সুন্দর", say: "বিউটিফুল", pos: "adjective", example: "Our village is beautiful in the monsoon." }
+February: { bn: "ফেব্রুয়ারি মাস", say: "ফেব্রুয়ারি", pos: "noun", example: "We remember the language martyrs on 21 February." }
+favourite: { bn: "সবচেয়ে প্রিয়", say: "ফেভারিট", pos: "adjective", example: "My favourite fruit is mango." }
+evening: { bn: "সন্ধ্যা", say: "ইভনিং", pos: "noun", example: "We drink cha together in the evening." }
+# Day 2: library words
+librarian: { bn: "গ্রন্থাগারিক", say: "লাইব্রেরিয়ান", pos: "noun", example: "The librarian helps us find good books." }
+shelf: { bn: "তাক", say: "শেলফ", pos: "noun", example: "The story books are on the top shelf." }
+return: { bn: "ফেরত দেওয়া", say: "রিটার্ন", pos: "verb", example: "Please return the book in seven days." }
+member: { bn: "সদস্য", say: "মেম্বার", pos: "noun", example: "Nila is a member of the school library." }
+author: { bn: "লেখক", say: "অথর", pos: "noun", example: "Who is the author of this book?" }
+quiet: { bn: "চুপচাপ, নীরব", say: "কোয়ায়েট", pos: "adjective", example: "We must be quiet in the library." }
+# Day 3: form words
+form: { bn: "ফরম", say: "ফর্ম", pos: "noun", example: "Write your name on the form." }
+fill in: { bn: "পূরণ করা", say: "ফিল ইন", pos: "phrasal verb", example: "Please fill in this form with a pen." }
+membership: { bn: "সদস্যপদ", say: "মেম্বারশিপ", pos: "noun", example: "Library membership is free for students." }
+address: { bn: "ঠিকানা", say: "অ্যাড্রেস", pos: "noun", example: "Our address is 12 College Road, Barishal." }
+date of birth: { bn: "জন্ম তারিখ", say: "ডেট অফ বার্থ", pos: "phrase", example: "My date of birth is 5 May 2016." }
+guardian: { bn: "অভিভাবক", say: "গার্ডিয়ান", pos: "noun", example: "My uncle is my local guardian." }
+occupation: { bn: "পেশা", say: "অকিউপেশন", pos: "noun", example: "My father's occupation is farming." }
+signature: { bn: "স্বাক্ষর", say: "সিগনেচার", pos: "noun", example: "Put your signature at the bottom of the form." }

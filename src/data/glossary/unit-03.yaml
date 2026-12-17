@@ -1,0 +1,17 @@
+# Unit 3, Be Quiet, Please (Days 6-7).
+noise: { bn: "শব্দ, হইচই", say: "নয়েজ", pos: "noun", example: "Don't make a noise in the hospital." }
+rule: { bn: "নিয়ম", say: "রুল", pos: "noun", example: "Wearing a uniform is a school rule." }
+disturb: { bn: "বিরক্ত করা", say: "ডিস্টার্ব", pos: "verb", example: "Don't disturb your father. He is working." }
+silent: { bn: "নীরব", say: "সাইলেন্ট", pos: "adjective", example: "The exam hall was silent." }
+lend: { bn: "ধার দেওয়া", say: "লেন্ড", pos: "verb", example: "Please lend me your ruler." }
+hospital: { bn: "হাসপাতাল", say: "হসপিটাল", pos: "noun", example: "My aunt is a nurse at Sylhet Hospital." }
+polite: { bn: "ভদ্র, বিনয়ী", say: "পোলাইট", pos: "adjective", example: "It is polite to say please and thank you." }
+instruction: { bn: "নির্দেশ", say: "ইনস্ট্রাকশন", pos: "noun", example: "Read the instruction before you start." }
+whisper: { bn: "ফিসফিস করে বলা", say: "উইসপার", pos: "verb", example: "Nabila whispered the answer to her friend." }
+allow: { bn: "অনুমতি দেওয়া", say: "অ্যালাউ", pos: "verb", example: "Our teacher doesn't allow phones in class." }
+tidy: { bn: "গোছানো, পরিপাটি", say: "টাইডি", pos: "adjective", example: "Keep your reading table tidy." }
+careful: { bn: "সাবধান, যত্নশীল", say: "কেয়ারফুল", pos: "adjective", example: "Be careful with the old books." }
+comma: { bn: "কমা", say: "কমা", pos: "noun", example: "Put a comma after Yes." }
+question mark: { bn: "প্রশ্নবোধক চিহ্ন", say: "কোয়েশ্চন মার্ক", pos: "noun", example: "A question ends with a question mark." }
+exclamation mark: { bn: "বিস্ময়সূচক চিহ্ন", say: "এক্সক্লামেশন মার্ক", pos: "noun", example: "We use an exclamation mark to show strong feelings." }
+apostrophe: { bn: "ঊর্ধ্বকমা", say: "অ্যাপস্ট্রফি", pos: "noun", example: "We use an apostrophe in don't and Rima's." }

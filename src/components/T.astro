@@ -1,0 +1,6 @@
+---
+// Short UI text in both languages; CSS shows the one matching the site language.
+interface Props { bn?: string; en: string }
+const { bn, en } = Astro.props;
+---
+{bn && bn !== en ? <Fragment><span class="t-bn" lang="bn">{bn}</span><span class="t-en">{en}</span></Fragment> : en}

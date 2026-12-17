@@ -1,0 +1,3 @@
+# word: { bn: "Bangla meaning", say: "sound in Bangla script", pos: "noun", example: "One short sentence." }  (always quote values)
+library: { bn: "গ্রন্থাগার", say: "লাইব্রেরি", pos: "noun", example: "We borrow books from the school library." }
+borrow: { bn: "ধার নেওয়া", say: "বরো", pos: "verb", example: "Can I borrow your pencil?" }

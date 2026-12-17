@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { getCollection } from 'astro:content';
+const all = (await getCollection('handbook')).sort((a, b) => a.data.order - b.data.order);
+const sections = [['plan', 'পরিকল্পনা', 'Planning'], ['grammar', 'গ্রামার হ্যান্ডবুক', 'Grammar handbook'], ['writing', 'লেখার নমুনা', 'Writing models']];
+---
+<Base title="Handbook">
+  <section class="band"><div class="wrap">
+    <h1><T bn="শিক্ষকের হ্যান্ডবুক" en="Tutor handbook" /></h1>
+    <p><T bn="পাঠ প্রস্তুতির জন্য: প্রতিটি গ্রামার বিষয় কীভাবে বোঝাবেন, প্রতিটি লেখার কাজের নমুনা উত্তর, আর সারা বছরের পরিকল্পনা।" en="Reference pages for preparing lessons: how to explain each grammar point, model answers for every writing task, and the year plan." /></p>
+    {sections.map(([key, bn, en]) => (
+      <>
+        <h2 id={key}><T bn={bn} en={en} /></h2>
+        <ul class="cards">
+          {all.filter((h) => h.data.section === key).map((h) => <li><a class="card" href={`/handbook/${h.id}/`}><strong><T bn={h.data.title_bn} en={h.data.title} /></strong><small><T bn={h.data.summary_bn} en={h.data.summary} /></small></a></li>)}
+        </ul>
+      </>
+    ))}
+  </div></section>
+</Base>

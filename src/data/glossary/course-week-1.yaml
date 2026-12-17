@@ -1,0 +1,32 @@
+# 1-month course, Week 1: Me and my family
+# Session 1
+introduce: { bn: পরিচয় করিয়ে দেওয়া, say: ইন্ট্রোডিউস, pos: verb, example: Let me introduce my friend Rafi. }
+hobby: { bn: শখ, say: হবি, pos: noun, example: My hobby is drawing. }
+birthday: { bn: জন্মদিন, say: বার্থডে, pos: noun, example: My birthday is in June. }
+village: { bn: গ্রাম, say: ভিলেজ, pos: noun, example: My grandmother lives in a village near Bogura. }
+shy: { bn: লাজুক, say: শাই, pos: adjective, example: Nusrat is shy with new people. }
+neighbour: { bn: প্রতিবেশী, say: নেইবার, pos: noun, example: Our neighbour gave us a big pumpkin. }
+# Session 2
+sentence: { bn: বাক্য, say: সেনটেন্স, pos: noun, example: A sentence starts with a capital letter. }
+capital letter: { bn: বড় হাতের অক্ষর, say: ক্যাপিটাল লেটার, pos: noun, example: Rima begins with a capital letter. }
+full stop: { bn: "ইংরেজি দাঁড়ি, বাক্যের শেষের বিন্দু (.)", say: ফুল স্টপ, pos: noun, example: Put a full stop at the end of a sentence. }
+fold: { bn: ভাঁজ করা, say: ফোল্ড, pos: verb, example: I fold my clothes after school. }
+mop: { bn: (মেঝে) মোছা, say: মপ, pos: verb, example: Rafi mops the floor on Fridays. }
+hen: { bn: মুরগি, say: হেন, pos: noun, example: Our hen lays one egg every day. }
+yard: { bn: উঠান, say: ইয়ার্ড, pos: noun, example: The children play in the yard. }
+# Session 3
+kind: { bn: "দয়ালু, ভালো মনের", say: কাইন্ড, pos: adjective, example: My teacher is very kind. }
+busy: { bn: ব্যস্ত, say: বিজি, pos: adjective, example: My father is busy in the morning. }
+tired: { bn: ক্লান্ত, say: টায়ার্ড, pos: adjective, example: We are tired after the long walk. }
+proud: { bn: গর্বিত, say: প্রাউড, pos: adjective, example: My mother is proud of me. }
+funny: { bn: "মজার, হাসির", say: ফানি, pos: adjective, example: My little brother is very funny. }
+clever: { bn: বুদ্ধিমান, say: ক্লেভার, pos: adjective, example: Tanvir is a clever boy. }
+# Session 4
+grandmother: { bn: দাদি / নানি, say: গ্র্যান্ডমাদার, pos: noun, example: My grandmother tells me stories at night. }
+grandfather: { bn: দাদা / নানা, say: গ্র্যান্ডফাদার, pos: noun, example: My grandfather reads the newspaper every morning. }
+uncle: { bn: "চাচা, মামা, খালু বা ফুপা", say: আংকেল, pos: noun, example: My uncle lives in Sylhet. }
+aunt: { bn: "চাচি, মামি, খালা বা ফুপু", say: আন্ট, pos: noun, example: My aunt makes the best pitha. }
+cousin: { bn: "চাচাতো, মামাতো, খালাতো বা ফুপাতো ভাই বা বোন", say: কাজিন, pos: noun, example: My cousin Rafi is in Class 4. }
+elder: { bn: (বয়সে) বড়, say: এল্ডার, pos: adjective, example: I have an elder sister. }
+younger: { bn: (বয়সে) ছোট, say: ইয়াঙ্গার, pos: adjective, example: My younger brother is six years old. }
+joint family: { bn: যৌথ পরিবার, say: জয়েন্ট ফ্যামিলি, pos: noun, example: Nusrat lives in a joint family. }

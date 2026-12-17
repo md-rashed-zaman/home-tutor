@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import T from '../components/T.astro';
+interface Props { title: string; description?: string }
+const { title, description = 'Lesson plans, grammar handbook and self-checking exercises for teaching Class 5 English (NCTB English For Today) in Bangladesh.' } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  ['/', 'পাঠ', 'Lessons'],
+  ['/course/', '১ মাসের কোর্স', '1-month course'],
+  ['/handbook/year-plan/', 'বছরের পরিকল্পনা', 'Year plan'],
+  ['/handbook/syllabus-and-exam/', 'সিলেবাস', 'Syllabus'],
+  ['/handbook/#grammar', 'গ্রামার', 'Grammar'],
+  ['/handbook/#writing', 'লেখা', 'Writing'],
+  ['/handbook/how-to-teach/', 'কীভাবে পড়াবেন', 'How to teach'],
+  ['/handbook/books/', 'বই', 'Books'],
+];
+---
+<!DOCTYPE html>
+<html lang="en" data-mode="tutor" data-lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title === 'Class 5 English' ? title : `${title} · Class 5 English`}</title>
+  <meta name="description" content={description}>
+  <meta name="robots" content="noindex">
+  <script is:inline>(function(h,g){try{h.dataset.mode=g('mode')||'tutor';h.dataset.lang=g('lang')||'bn'}catch(e){}})(document.documentElement,function(k){return JSON.parse(localStorage.getItem(k))})</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="skip" href="#main"><T bn="মূল অংশে যান" en="Skip to content" /></a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/">Class 5 English</a>
+      <div class="tools">
+        <button id="lang" class="mode lang" type="button" aria-label="ভাষা / Language"><span lang="bn">বাংলা</span><span>EN</span></button>
+        <button id="mode" class="mode" type="button" aria-pressed="false"><T bn="শিক্ষক ভিউ" en="Tutor view" /></button>
+      </div>
+    </div>
+    <nav class="wrap" aria-label="Main">
+      {nav.map(([href, bn, en]) => <a href={href} class={path === href ? 'on' : undefined}><T bn={bn} en={en} /></a>)}
+    </nav>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="band foot"><div class="wrap">
+    <p class="t-bn" lang="bn">NCTB-র <i>English For Today, Class 5</i> (2027) বই অনুযায়ী। শিক্ষার্থী ভিউতে শিক্ষকের নোট আর উত্তর লুকানো থাকে।</p>
+    <p class="t-en">Built on NCTB <i>English For Today, Class 5</i> (2027). Tutor notes and answers are hidden in Student view.</p>
+  </div></footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

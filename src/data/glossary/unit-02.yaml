@@ -1,0 +1,17 @@
+# Unit 2, Our School Garden (Days 4-5).
+garden: { bn: "বাগান", say: "গার্ডেন", pos: "noun", example: "Our school has a small flower garden." }
+seed: { bn: "বীজ", say: "সিড", pos: "noun", example: "Rafi put a pumpkin seed in the soil." }
+soil: { bn: "মাটি", say: "সয়েল", pos: "noun", example: "Plants need good soil to grow." }
+plant: { bn: "গাছ, চারা; গাছ লাগানো", say: "প্ল্যান্ট", pos: "noun and verb", example: "We plant trees in the rainy season." }
+spade: { bn: "কোদাল", say: "স্পেইড", pos: "noun", example: "Dig the soil with a spade." }
+weed: { bn: "আগাছা", say: "উইড", pos: "noun", example: "Pull out the weeds every week." }
+fence: { bn: "বেড়া", say: "ফেন্স", pos: "noun", example: "There is a bamboo fence around the garden." }
+bloom: { bn: "ফুল ফোটা", say: "ব্লুম", pos: "verb", example: "Marigolds bloom in winter." }
+gardener: { bn: "মালি", say: "গার্ডেনার", pos: "noun", example: "The gardener comes to school at seven." }
+watering can: { bn: "ঝাঁঝরি", say: "ওয়াটারিং ক্যান", pos: "noun", example: "Rima fills the watering can at the tap." }
+vegetable: { bn: "সবজি", say: "ভেজিটেবল", pos: "noun", example: "We grow vegetables on our roof." }
+insect: { bn: "পোকামাকড়", say: "ইনসেক্ট", pos: "noun", example: "Bees and ants are insects." }
+grow: { bn: "জন্মানো, বেড়ে ওঠা; চাষ করা", say: "গ্রো", pos: "verb", example: "Tomatoes grow well in winter." }
+fresh: { bn: "তাজা", say: "ফ্রেশ", pos: "adjective", example: "Fresh vegetables are good for health." }
+pick: { bn: "তোলা, ছেঁড়া (ফুল, ফল)", say: "পিক", pos: "verb", example: "Grandmother picks beans in the morning." }
+take care of: { bn: "যত্ন নেওয়া", say: "টেইক কেয়ার অফ", pos: "phrase", example: "Each class takes care of one flower bed." }

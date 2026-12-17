@@ -1,0 +1,36 @@
+# 1-month course, week 3: Stories and yesterday (sessions 9-12)
+
+# Session 9
+yesterday: { bn: গতকাল, say: ইয়েস্টারডে, pos: adverb, example: Yesterday I played ludo with my brother. }
+ago: { bn: আগে (যেমন দুই দিন আগে), say: এগো, pos: adverb, example: Rafi visited Sylhet two years ago. }
+visit: { bn: বেড়াতে যাওয়া; দেখা করতে যাওয়া, say: ভিজিট, pos: verb, example: We visited our grandmother last Friday. }
+stay: { bn: থাকা; অবস্থান করা, say: স্টে, pos: verb, example: Nusrat stayed in Bogura for two days. }
+carry: { bn: বহন করা; বয়ে নেওয়া, say: ক্যারি, pos: verb, example: My father carried the heavy bag. }
+hurry: { bn: তাড়াহুড়া করা, say: হারি, pos: verb, example: The children hurried home in the rain. }
+pond: { bn: পুকুর, say: পন্ড, pos: noun, example: There are many fish in our pond. }
+
+# Session 10
+fair: { bn: মেলা, say: ফেয়ার, pos: noun, example: We went to the Boishakhi fair in Khulna. }
+crowd: { bn: ভিড়, say: ক্রাউড, pos: noun, example: There was a big crowd at the bus stop. }
+balloon: { bn: বেলুন, say: বেলুন, pos: noun, example: Rima bought a red balloon. }
+kite: { bn: ঘুড়ি, say: কাইট, pos: noun, example: Tanvir flew a kite on the roof. }
+clay: { bn: কাদামাটি (যা দিয়ে হাঁড়ি-পুতুল বানায়), say: ক্লে, pos: noun, example: My aunt made a clay pot. }
+puppet: { bn: পুতুল নাচের পুতুল, say: পাপেট, pos: noun, example: The children laughed at the puppet show. }
+drum: { bn: ঢোল; ড্রাম, say: ড্রাম, pos: noun, example: A man played a big drum at the fair. }
+
+# Session 11
+storm: { bn: ঝড়, say: স্টর্ম, pos: noun, example: A storm came in the evening. }
+thunder: { bn: মেঘের গর্জন; বাজের শব্দ, say: থান্ডার, pos: noun, example: The thunder was very loud last night. }
+scared: { bn: ভয় পাওয়া; ভীত, say: স্কেয়ার্ড, pos: adjective, example: My little sister was scared of the dark. }
+search: { bn: খোঁজা, say: সার্চ, pos: verb, example: We searched for my pen under the bed. }
+shout: { bn: চিৎকার করে ডাকা, say: শাউট, pos: verb, example: Babu shouted my name from the gate. }
+safe: { bn: নিরাপদ, say: সেইফ, pos: adjective, example: The cat was safe under the table. }
+hug: { bn: জড়িয়ে ধরা; আলিঙ্গন, say: হাগ, pos: noun, example: Mitu gave her mother a big hug. }
+
+# Session 12
+team: { bn: দল, say: টিম, pos: noun, example: Our cricket team has eleven players. }
+score: { bn: রান বা পয়েন্ট করা, say: স্কোর, pos: verb, example: Rima scored ten runs. }
+turn: { bn: পালা, say: টার্ন, pos: noun, example: "It is your turn. Roll the dice." }
+guess: { bn: আন্দাজ করা, say: গেস, pos: verb, example: Can you guess my answer? }
+winner: { bn: বিজয়ী, say: উইনার, pos: noun, example: Class 5 was the winner of the match. }
+prize: { bn: পুরস্কার, say: প্রাইজ, pos: noun, example: Tanvir got a book as a prize. }

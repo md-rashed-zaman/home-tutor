@@ -1,0 +1,25 @@
+# 1-month course, week 4: Writing for real (sessions 13-16). fair, form, address and fill in live in other files.
+
+# Session 13
+delicious: { bn: "খুব মজার, সুস্বাদু", say: "ডেলিশাস", pos: "adjective", example: "My grandmother makes delicious pitha in winter." }
+spicy: { bn: "ঝাল, মসলাদার", say: "স্পাইসি", pos: "adjective", example: "The chicken curry was too spicy for my little brother." }
+crowded: { bn: "ভিড়ে ভরা", say: "ক্রাউডেড", pos: "adjective", example: "The bus stand was crowded before Eid." }
+colourful: { bn: "রঙিন, নানা রঙের", say: "কালারফুল", pos: "adjective", example: "We saw colourful masks at Pohela Boishakh." }
+huge: { bn: "বিশাল, অনেক বড়", say: "হিউজ", pos: "adjective", example: "An elephant is a huge animal." }
+tiny: { bn: "খুব ছোট, ছোট্ট", say: "টাইনি", pos: "adjective", example: "A tiny bird sat on the window." }
+friendly: { bn: "বন্ধুসুলভ, মিশুক", say: "ফ্রেন্ডলি", pos: "adjective", example: "Our new neighbour is very friendly." }
+
+# Session 14
+letter: { bn: "চিঠি", say: "লেটার", pos: "noun", example: "I wrote a letter to my grandfather." }
+dear: { bn: "প্রিয় (চিঠির শুরুতে)", say: "ডিয়ার", pos: "adjective", example: "Dear Nanu, I hope you are well." }
+miss: { bn: "কারও অভাব বোধ করা, মনে পড়া", say: "মিস", pos: "verb", example: "I miss my cousins in Rajshahi." }
+envelope: { bn: "খাম", say: "এনভেলপ", pos: "noun", example: "Write the address on the envelope." }
+soon: { bn: "শিগগিরই, তাড়াতাড়ি", say: "সুন", pos: "adverb", example: "Please write to me soon." }
+hope: { bn: "আশা করা", say: "হোপ", pos: "verb", example: "I hope you are well." }
+news: { bn: "খবর", say: "নিউজ", pos: "noun", example: "I have some good news for you." }
+
+# Session 15
+email: { bn: "ইমেইল, ইন্টারনেটে পাঠানো চিঠি", say: "ইমেইল", pos: "noun", example: "Rafi sent an email to his cousin in Sylhet." }
+subject: { bn: "বিষয় (ইমেইলের বিষয়ের লাইন)", say: "সাবজেক্ট", pos: "noun", example: "The subject of my email is: My new cat." }
+reply: { bn: "উত্তর দেওয়া, জবাব দেওয়া", say: "রিপ্লাই", pos: "verb", example: "Please reply to my email soon." }
+club: { bn: "ক্লাব, একই শখের মানুষের দল", say: "ক্লাব", pos: "noun", example: "Rima joined the art club at her school." }
