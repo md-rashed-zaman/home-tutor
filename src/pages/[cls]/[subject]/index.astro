@@ -1,0 +1,78 @@
+---
+// Subject home: the learning path (tracks marked `path` in the catalog, in order), then the other tracks.
+import Base from '@/layouts/Base.astro';
+import T from '@/components/T.astro';
+import PageHead from '@/components/PageHead.astro';
+import NextCard from '@/components/NextCard.astro';
+import ItemCard from '@/components/ItemCard.astro';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { ArrowRight } from 'lucide-react';
+import { catalog, allTracks } from '@/data/catalog';
+import { itemsOf, bnNum } from '@/lib/tracks';
+
+export function getStaticPaths() {
+  return catalog.flatMap((c) => c.subjects.map((s) => ({ params: { cls: c.id, subject: s.id }, props: { c, s } })));
+}
+const { c, s } = Astro.props;
+const tracks = await Promise.all(allTracks().filter((t) => t.cls === c && t.subject === s).map(async (t) => ({ ...t, items: await itemsOf(t) })));
+const path = tracks.filter((t) => t.track.path);
+const other = tracks.filter((t) => !t.track.path);
+const firstWithItems = path.find((t) => t.items.length);
+const unit = { sessions: ['সেশন', 'sessions'], lessons: ['দিন', 'days'], handbook: ['পেজ', 'pages'] } as const;
+---
+<Base title={`${c.name.en} ${s.name.en}`} description={s.blurb.en} subject={`${c.id}/${s.id}`}>
+  <PageHead crumbs={[{ bn: 'হোম', en: 'Home', href: '/' }, c.name]} title={s.name} summary={s.blurb} />
+  <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+    <NextCard item={firstWithItems?.items[0]} track={firstWithItems?.track.name} />
+    <!-- Every path item in order, for the Next card and the progress counts. -->
+    <div hidden>{path.map((t) => t.items.map((i) => <ItemCard item={i} progress track={t.track.name} />))}</div>
+
+    <h2 class="mt-10 mb-4 text-lg font-semibold tracking-tight"><T bn="পড়ানোর ধাপ" en="The path" /></h2>
+    <ol class="path">
+      {path.map((t, i) => {
+        const n = t.items.length;
+        const [ubn, uen] = unit[t.track.kind];
+        return (
+          <li class="path-step">
+            <span class="path-num" aria-hidden="true">{i + 1}</span>
+            <a href={t.href} class="item-card group">
+              <Card size="sm" className="transition-colors group-hover:bg-muted/50">
+                <CardHeader>
+                  <CardTitle className="flex flex-wrap items-center gap-2 text-base font-semibold">
+                    <T {...t.track.name} />
+                    {n === 0 && <Badge variant="outline"><T bn="শীঘ্রই আসছে" en="Coming soon" /></Badge>}
+                  </CardTitle>
+                  <CardDescription className="leading-[1.7]"><T {...t.track.blurb} /></CardDescription>
+                </CardHeader>
+                {n > 0 && (
+                  <CardContent className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
+                    <span class="tabular-nums"><T bn={`${bnNum(n)}টি ${ubn}`} en={`${n} ${uen}`} /></span>
+                    <span class="tutor-only tabular-nums" data-count={t.key} data-total={n}></span>
+                  </CardContent>
+                )}
+              </Card>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+
+    {other.length > 0 && <h2 class="mt-10 mb-4 text-lg font-semibold tracking-tight"><T bn="আরও" en="Also here" /></h2>}
+    {other.map((t) => (
+      <a href={t.href} class="item-card group mb-4">
+        <Card size="sm" className="transition-colors group-hover:bg-muted/50">
+          <CardHeader>
+            <CardTitle className="flex items-center justify-between gap-2 text-base font-semibold"><T {...t.track.name} /><ArrowRight className="size-4 text-muted-foreground" /></CardTitle>
+            <CardDescription className="leading-[1.7]"><T {...t.track.blurb} /></CardDescription>
+          </CardHeader>
+          {t.track.sections && (
+            <CardContent className="flex flex-wrap gap-1.5">
+              {t.track.sections.map((sec) => <Badge variant="secondary"><T {...sec} /></Badge>)}
+            </CardContent>
+          )}
+        </Card>
+      </a>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/course",
+      "destination": "/class-5/english/course/",
+      "permanent": true
+    },
+    {
+      "source": "/course/:path(.*)",
+      "destination": "/class-5/english/course/:path",
+      "permanent": true
+    },
+    {
+      "source": "/lessons",
+      "destination": "/class-5/english/lessons/",
+      "permanent": true
+    },
+    {
+      "source": "/lessons/:path(.*)",
+      "destination": "/class-5/english/lessons/:path",
+      "permanent": true
+    },
+    {
+      "source": "/handbook",
+      "destination": "/class-5/english/handbook/",
+      "permanent": true
+    },
+    {
+      "source": "/handbook/:path(.*)",
+      "destination": "/class-5/english/handbook/:path",
+      "permanent": true
+    }
+  ]
+}

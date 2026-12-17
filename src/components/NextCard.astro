@@ -1,0 +1,25 @@
+---
+// "Next to teach": app.js points it at the first card on the page not marked as taught.
+import { Card, CardHeader, CardTitle, CardDescription, CardAction } from '@/components/ui/card';
+import { ArrowRight } from 'lucide-react';
+import T from './T.astro';
+import type { Item } from '@/lib/tracks';
+import type { Bi } from '@/data/catalog';
+interface Props { item?: Item; track?: Bi }
+const { item, track } = Astro.props;
+---
+{item && (
+  <a id="next" href={item.href} class="item-card group">
+    <Card className="h-full gap-1 ring-brand/40 transition-colors group-hover:bg-muted/50">
+      <CardHeader>
+        <p class="text-xs font-medium text-brand"><T bn="এরপর পড়াবেন" en="Next to teach" /></p>
+        <CardTitle className="text-lg leading-snug font-semibold" data-next-title>
+          {track && <span class="block text-xs font-normal text-muted-foreground"><T {...track} /></span>}
+          {item.label && <span class="text-muted-foreground"><T {...item.label} /> · </span>}<T {...item.title} />
+        </CardTitle>
+        <CardAction><span class="flex size-9 items-center justify-center rounded-full border bg-background transition-transform group-hover:translate-x-0.5"><ArrowRight className="size-4" /></span></CardAction>
+        <CardDescription className="leading-[1.7]" data-next-sub><T {...item.summary} /></CardDescription>
+      </CardHeader>
+    </Card>
+  </a>
+)}

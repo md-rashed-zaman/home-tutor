@@ -1,0 +1,24 @@
+---
+// The 90-minute session shape as thin bars.
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import T from './T.astro';
+import { bnNum } from '@/lib/tracks';
+interface Props { steps: [string, string, number][] }
+const { steps } = Astro.props;
+const max = Math.max(...steps.map((s) => s[2]));
+const total = steps.reduce((n, s) => n + s[2], 0);
+---
+<Card size="sm">
+  <CardHeader><CardTitle><T bn={`প্রতিটি সেশন, ${bnNum(total)} মিনিট`} en={`Every session, ${total} minutes`} /></CardTitle></CardHeader>
+  <CardContent>
+    <ol class="flex flex-col gap-2.5">
+      {steps.map(([bn, en, m]) => (
+        <li class="grid grid-cols-[1fr_auto] items-baseline gap-x-3 text-sm">
+          <span><T bn={bn} en={en} /></span>
+          <span class="text-muted-foreground tabular-nums"><T bn={`${bnNum(m)} মি.`} en={`${m} min`} /></span>
+          <span class="col-span-2 mt-1 h-1.5 overflow-hidden rounded-full bg-muted"><span class="block h-full rounded-full bg-brand/70" style={`width:${(m / max) * 100}%`}></span></span>
+        </li>
+      ))}
+    </ol>
+  </CardContent>
+</Card>

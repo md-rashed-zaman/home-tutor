@@ -1,0 +1,53 @@
+# Foundation weeks 1-2: letter key words, short-vowel words, first sight words.
+# word: { bn: "Bangla meaning", say: "sound in Bangla script", pos: "noun", example: "One short sentence." }  (always quote values)
+sun: { bn: "সূর্য; রোদ", say: "সান", pos: "noun", example: "The sun is hot in May." }
+ant: { bn: "পিঁপড়া", say: "অ্যান্ট", pos: "noun", example: "An ant is on the sugar pot." }
+ten: { bn: "দশ", say: "টেন", pos: "number", example: "I have ten fingers." }
+pen: { bn: "কলম", say: "পেন", pos: "noun", example: "My pen is red." }
+ink: { bn: "কালি", say: "ইংক", pos: "noun", example: "The ink is blue." }
+net: { bn: "জাল", say: "নেট", pos: "noun", example: "The fisherman has a big net." }
+mango: { bn: "আম", say: "ম্যাংগো", pos: "noun", example: "This mango is sweet." }
+goat: { bn: "ছাগল", say: "গোট", pos: "noun", example: "Our goat eats grass." }
+ox: { bn: "ষাঁড়; বলদ", say: "অক্স", pos: "noun", example: "The farmer has a big ox." }
+cat: { bn: "বিড়াল", say: "ক্যাট", pos: "noun", example: "The cat sits on the bed." }
+egg: { bn: "ডিম", say: "এগ", pos: "noun", example: "I eat an egg for breakfast." }
+umbrella: { bn: "ছাতা", say: "আমব্রেলা", pos: "noun", example: "Take an umbrella in the rain." }
+rain: { bn: "বৃষ্টি", say: "রেইন", pos: "noun", example: "The rain is heavy today." }
+bat: { bn: "ব্যাট (ক্রিকেট)", say: "ব্যাট", pos: "noun", example: "Rafi has a new cricket bat." }
+fan: { bn: "পাখা", say: "ফ্যান", pos: "noun", example: "Turn on the fan, it is hot." }
+leg: { bn: "পা", say: "লেগ", pos: "noun", example: "There is mud on my leg." }
+bed: { bn: "বিছানা; খাট", say: "বেড", pos: "noun", example: "The cat is on my bed." }
+queen: { bn: "রানি", say: "কুইন", pos: "noun", example: "The queen has a big crown." }
+jackfruit: { bn: "কাঁঠাল", say: "জ্যাকফ্রুট", pos: "noun", example: "The jackfruit is our national fruit." }
+van: { bn: "ভ্যান", say: "ভ্যান", pos: "noun", example: "A man sells bananas from a van." }
+water: { bn: "পানি", say: "ওয়াটার", pos: "noun", example: "Drink some water." }
+box: { bn: "বাক্স", say: "বক্স", pos: "noun", example: "My pencils are in a box." }
+yellow: { bn: "হলুদ", say: "ইয়েলো", pos: "adjective", example: "A ripe mango is yellow." }
+zoo: { bn: "চিড়িয়াখানা", say: "জু", pos: "noun", example: "We saw a tiger at the zoo." }
+hat: { bn: "টুপি", say: "হ্যাট", pos: "noun", example: "Dadu has a white hat." }
+man: { bn: "লোক; পুরুষ", say: "ম্যান", pos: "noun", example: "The man drives a rickshaw." }
+mat: { bn: "মাদুর", say: "ম্যাট", pos: "noun", example: "We sit on a mat." }
+bag: { bn: "ব্যাগ", say: "ব্যাগ", pos: "noun", example: "My school bag is red." }
+red: { bn: "লাল", say: "রেড", pos: "adjective", example: "I have a red pen." }
+get: { bn: "পাওয়া; নেওয়া", say: "গেট", pos: "verb", example: "I get a pen from my bag." }
+I: { bn: "আমি", say: "আই", pos: "pronoun", example: "I sit on the mat." }
+a: { bn: "একটা; একটি", say: "আ", pos: "article", example: "I have a cat." }
+sit: { bn: "বসা", say: "সিট", pos: "verb", example: "Sit on the mat." }
+big: { bn: "বড়", say: "বিগ", pos: "adjective", example: "The dog is big." }
+six: { bn: "ছয়", say: "সিক্স", pos: "number", example: "My brother is six." }
+pin: { bn: "আলপিন", say: "পিন", pos: "noun", example: "A pin is on the mat." }
+dog: { bn: "কুকুর", say: "ডগ", pos: "noun", example: "The dog runs to me." }
+pot: { bn: "হাঁড়ি", say: "পট", pos: "noun", example: "Rice is in the pot." }
+hot: { bn: "গরম", say: "হট", pos: "adjective", example: "The tea is hot." }
+top: { bn: "উপর; চূড়া", say: "টপ", pos: "noun", example: "The cat is on top of the box." }
+the: { bn: "নির্দিষ্ট কিছু বোঝাতে (-টা, -টি)", say: "দ্য", pos: "article", example: "The cat is on the bed." }
+is: { bn: "হয়; আছে", say: "ইজ", pos: "verb", example: "The pot is hot." }
+it: { bn: "এটা; এটি", say: "ইট", pos: "pronoun", example: "It is big." }
+bus: { bn: "বাস", say: "বাস", pos: "noun", example: "We go to Dhaka by bus." }
+cup: { bn: "কাপ", say: "কাপ", pos: "noun", example: "My cup is red." }
+nut: { bn: "বাদাম", say: "নাট", pos: "noun", example: "The nut is in a shell." }
+run: { bn: "দৌড়ানো", say: "রান", pos: "verb", example: "Run to the bus!" }
+mud: { bn: "কাদা", say: "মাড", pos: "noun", example: "After the rain there is mud." }
+my: { bn: "আমার", say: "মাই", pos: "pronoun", example: "My cat is big." }
+to: { bn: "-তে; -এর দিকে", say: "টু", pos: "preposition", example: "I go to school." }
+and: { bn: "এবং; আর", say: "অ্যান্ড", pos: "conjunction", example: "Rima and Rafi run to the bus." }

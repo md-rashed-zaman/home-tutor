@@ -1,0 +1,71 @@
+---
+// One session, lesson or handbook page.
+import Base from '@/layouts/Base.astro';
+import T from '@/components/T.astro';
+import PageHead from '@/components/PageHead.astro';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { render } from 'astro:content';
+import { allTracks } from '@/data/catalog';
+import { itemsOf, bnNum } from '@/lib/tracks';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const t of allTracks()) {
+    const items = await itemsOf(t);
+    items.forEach((item, i) => out.push({
+      params: { cls: t.cls.id, subject: t.subject.id, track: t.track.id, id: item.slug },
+      props: { t, item, prev: items[i - 1], next: items[i + 1] },
+    }));
+  }
+  return out;
+}
+const { t, item, prev, next } = Astro.props;
+const { Content } = await render(item.entry);
+const { track } = t;
+const handbook = track.kind === 'handbook';
+const subjectHref = `/${t.cls.id}/${t.subject.id}/`;
+const crumbs = [
+  { ...t.subject.name, href: subjectHref },
+  { ...track.name, href: t.href },
+  ...(item.week ? [{ bn: `সপ্তাহ ${bnNum(item.week)}`, en: `Week ${item.week}` }] : []),
+  ...(handbook ? [{ ...track.sections!.find((s) => s.id === item.section)!, href: `${t.href}#${item.section}` }] : []),
+];
+const title = item.label ? `${item.label.en}: ${item.titleEn}` : item.titleEn;
+---
+<Base title={title} description={item.summary.en} subject={`${t.cls.id}/${t.subject.id}`}>
+  <PageHead crumbs={crumbs} title={handbook ? item.title : { bn: item.titleEn, en: item.titleEn }} subtitle={handbook ? undefined : item.titleBn} summary={item.summary}>
+    {!handbook && (
+      <div class="mt-5 flex flex-wrap items-center gap-2">
+        {item.label && <Badge variant="secondary"><T {...item.label} /></Badge>}
+        {item.meta.map((m) => <Badge variant="outline">{m}</Badge>)}
+        <Button variant="outline" className="tutor-only ml-auto h-10 px-3" data-done-btn={item.id}>
+          <Check /><T bn="পড়ানো হয়েছে হিসেবে চিহ্নিত করুন" en="Mark as taught" />
+        </Button>
+      </div>
+    )}
+  </PageHead>
+  <article class="prose mx-auto max-w-3xl px-4 pt-2 pb-12 sm:px-6"><Content /></article>
+  {(prev || next) && (
+    <nav class="mx-auto grid max-w-3xl gap-3 px-4 pb-16 sm:grid-cols-2 sm:px-6" aria-label="Pages">
+      {prev ? (
+        <a href={prev.href} class="pager-link">
+          <span class="pager-dir"><ArrowLeft className="size-3.5" /><T bn="আগের" en="Previous" /></span>
+          <span>{prev.label && <T {...prev.label} />}{prev.label && ': '}<T {...prev.title} /></span>
+        </a>
+      ) : <span class="hidden sm:block" />}
+      {next ? (
+        <a href={next.href} class="pager-link sm:text-right">
+          <span class="pager-dir sm:justify-end"><T bn="পরের" en="Next" /><ArrowRight className="size-3.5" /></span>
+          <span>{next.label && <T {...next.label} />}{next.label && ': '}<T {...next.title} /></span>
+        </a>
+      ) : (
+        <a href={t.href} class="pager-link sm:text-right">
+          <span class="pager-dir sm:justify-end"><T bn="শেষ" en="The end" /></span>
+          <span><T bn={`সব: ${track.name.bn}`} en={`All of ${track.name.en}`} /></span>
+        </a>
+      )}
+    </nav>
+  )}
+</Base>

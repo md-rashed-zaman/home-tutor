@@ -15,31 +15,16 @@ const root = document.documentElement;
 const bi = (bn, en) => [el('span', { className: 't-bn', lang: 'bn', textContent: bn }), el('span', { className: 't-en', textContent: en })];
 const bnNum = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 
-// ---- site language (Bangla by default) ----
-const langBtn = document.getElementById('lang');
-const setLang = (l) => {
-  root.dataset.lang = l;
-  store.set('lang', l);
-  langBtn?.setAttribute('aria-pressed', l === 'en');
-};
-setLang(store.get('lang', 'bn'));
-langBtn?.addEventListener('click', () => setLang(root.dataset.lang === 'bn' ? 'en' : 'bn'));
-
-// ---- tutor / student mode ----
-const modeBtn = document.getElementById('mode');
-const setMode = (m) => {
-  root.dataset.mode = m;
-  store.set('mode', m);
-  if (modeBtn) {
-    modeBtn.replaceChildren(...(m === 'tutor' ? bi('শিক্ষক ভিউ', 'Tutor view') : bi('শিক্ষার্থী ভিউ', 'Student view')));
-    modeBtn.setAttribute('aria-pressed', m === 'student');
-  }
-};
-setMode(store.get('mode', 'tutor'));
-modeBtn?.addEventListener('click', () => setMode(root.dataset.mode === 'tutor' ? 'student' : 'tutor'));
+// Language, Tutor/Student view and theme live on <html> (set in Base.astro, switched by the header).
 
 // ---- lessons done (this device) ----
-let done = store.get('done', []);
+const icon = (d) => `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const CHECK = icon('<path d="M20 6 9 17l-5-5"/>');
+// Progress ids are full content paths since the move to /class-5/english/... (e.g. class-5/english/course/session-03-am-is-are).
+// shortcut: old ids were bare file names and only the course and year lessons existed; drop this after 2027.
+const OLD = [['session-', 'class-5/english/course/'], ['day-', 'class-5/english/lessons/']];
+let done = store.get('done', []).map((id) => (id.includes('/') ? id : (OLD.find(([p]) => id.startsWith(p))?.[1] ?? '') + id));
+store.set('done', done);
 const drawDone = () => {
   $$('[data-lesson]').forEach((c) => c.classList.toggle('is-done', done.includes(c.dataset.lesson)));
   const next = $$('[data-lesson]').find((c) => !done.includes(c.dataset.lesson));
@@ -48,12 +33,20 @@ const drawDone = () => {
     nx.hidden = !next;
     if (next) {
       nx.href = next.href;
-      nx.querySelector('[data-next-title]').innerHTML = next.querySelector('strong').innerHTML;
-      nx.querySelector('[data-next-sub]').innerHTML = next.querySelector('small').innerHTML;
+      nx.querySelector('[data-next-title]').innerHTML = next.querySelector('[data-title]').innerHTML;
+      nx.querySelector('[data-next-sub]').innerHTML = next.querySelector('[data-sub]').innerHTML;
     }
   }
-  $$('[data-done-btn]').forEach((b) => b.replaceChildren(...(done.includes(b.dataset.doneBtn)
-    ? bi('পড়ানো হয়েছে (বাতিল করতে চাপুন)', 'Taught (tap to undo)') : bi('পড়ানো হয়েছে হিসেবে চিহ্নিত করুন', 'Mark as taught'))));
+  $$('[data-count]').forEach((c) => {
+    const n = done.filter((id) => id.startsWith(`${c.dataset.count}/`)).length;
+    c.replaceChildren(...bi(`${bnNum(n)}/${bnNum(c.dataset.total)} পড়ানো হয়েছে`, `${n}/${c.dataset.total} taught`));
+  });
+  $$('[data-done-btn]').forEach((b) => {
+    const on = done.includes(b.dataset.doneBtn);
+    b.setAttribute('aria-pressed', on);
+    b.innerHTML = on ? CHECK : '';
+    b.append(...(on ? bi('পড়ানো হয়েছে (বাতিল করতে চাপুন)', 'Taught (tap to undo)') : bi('পড়ানো হয়েছে হিসেবে চিহ্নিত করুন', 'Mark as taught')));
+  });
 };
 $$('[data-done-btn]').forEach((b) => b.addEventListener('click', () => {
   const id = b.dataset.doneBtn;
@@ -134,8 +127,8 @@ const render = {
           li.querySelector(d < 0 ? '.up' : '.down').focus();
         };
         li.append(el('span', { className: 'mv' }, [
-          el('button', { type: 'button', className: 'up', ariaLabel: 'Move up', textContent: '↑', onclick: move(-1) }),
-          el('button', { type: 'button', className: 'down', ariaLabel: 'Move down', textContent: '↓', onclick: move(1) }),
+          el('button', { type: 'button', className: 'up', ariaLabel: 'Move up', innerHTML: icon('<path d="m18 15-6-6-6 6"/>'), onclick: move(-1) }),
+          el('button', { type: 'button', className: 'down', ariaLabel: 'Move down', innerHTML: icon('<path d="m6 9 6 6 6-6"/>'), onclick: move(1) }),
         ]));
         return li;
       }));
@@ -175,7 +168,7 @@ const passageText = (b) => {
 };
 
 // ---- word chips: tap for meaning ----
-const SPEAKER = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const SPEAKER = icon('<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>');
 const speaker = (w) => { const b = el('button', { type: 'button', className: 'say', ariaLabel: `Listen: ${w}`, innerHTML: SPEAKER }); b.dataset.say = w; return b; };
 const pop = el('div', { className: 'wpop', role: 'dialog', hidden: true });
 document.body.append(pop);

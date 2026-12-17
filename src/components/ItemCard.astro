@@ -1,0 +1,24 @@
+---
+// One session, lesson or handbook page as a link card. app.js reads data-lesson for "mark as taught"
+// and copies [data-title] / [data-sub] into the "Next to teach" card.
+import { Card, CardHeader, CardTitle, CardDescription, CardAction } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Check } from 'lucide-react';
+import T from './T.astro';
+import type { Item } from '@/lib/tracks';
+import type { Bi } from '@/data/catalog';
+interface Props { item: Item; progress?: boolean; track?: Bi }
+const { item, progress = false, track } = Astro.props;
+---
+<a href={item.href} data-lesson={progress ? item.id : undefined} class="item-card group">
+  <Card size="sm" className="h-full gap-1 transition-colors group-hover:bg-muted/50">
+    <CardHeader>
+      <CardTitle className="text-[15px] leading-snug" data-title>
+        {track && <span class="block text-xs font-normal text-muted-foreground"><T {...track} /></span>}
+        {item.label && <span class="text-muted-foreground"><T {...item.label} /> · </span>}<T {...item.title} />
+      </CardTitle>
+      {progress && <CardAction><Badge variant="secondary" className="done-badge"><Check /><T bn="পড়ানো" en="Taught" /></Badge></CardAction>}
+      <CardDescription className="leading-[1.7]" data-sub><T {...item.summary} /></CardDescription>
+    </CardHeader>
+  </Card>
+</a>

@@ -1,0 +1,48 @@
+# Foundation, weeks 3-4 (sessions 9-16)
+# word: { bn: "Bangla meaning", say: "sound in Bangla script", pos: "noun", example: "One short sentence." }  (always quote values)
+# Session 9: sh, ch, you, he, she
+ship: { bn: "জাহাজ", say: "শিপ", pos: "noun", example: "Rafi is on a big ship." }
+shop: { bn: "দোকান", say: "শপ", pos: "noun", example: "Mum is at the shop." }
+fish: { bn: "মাছ", say: "ফিশ", pos: "noun", example: "We have fish and rice." }
+dish: { bn: "বাটি, থালা", say: "ডিশ", pos: "noun", example: "The fish is in a dish." }
+chip: { bn: "চিপস, ভাজা আলুর টুকরা", say: "চিপ", pos: "noun", example: "Rafi has a hot chip." }
+lunch: { bn: "দুপুরের খাবার", say: "লাঞ্চ", pos: "noun", example: "I have lunch at home." }
+you: { bn: "তুমি, আপনি", say: "ইউ", pos: "pronoun", example: "This cake is for you." }
+he: { bn: "সে (ছেলে)", say: "হি", pos: "pronoun", example: "Rafi is my brother. He is six." }
+she: { bn: "সে (মেয়ে)", say: "শি", pos: "pronoun", example: "Mum is at home. She is happy." }
+# Session 10: th, ck, this, that, we, are
+thin: { bn: "পাতলা, চিকন", say: "থিন", pos: "adjective", example: "The cat is thin." }
+thick: { bn: "মোটা, পুরু", say: "থিক", pos: "adjective", example: "That is a thick book." }
+bath: { bn: "গোসল", say: "বাথ", pos: "noun", example: "I have a bath every day." }
+duck: { bn: "হাঁস", say: "ডাক", pos: "noun", example: "A duck is on the pond." }
+sock: { bn: "মোজা", say: "সক", pos: "noun", example: "This is my red sock." }
+neck: { bn: "গলা, ঘাড়", say: "নেক", pos: "noun", example: "The duck has a long neck." }
+this: { bn: "এটা, এই", say: "দিস", pos: "pronoun", example: "This is my bag." }
+that: { bn: "ওটা, ওই", say: "দ্যাট", pos: "pronoun", example: "That is a big tree." }
+we: { bn: "আমরা", say: "উই", pos: "pronoun", example: "We are at home." }
+are: { bn: "হও, হই, আছ (you, we, they-এর সাথে)", say: "আর", pos: "verb", example: "We are in Class 5." }
+# Session 11: magic e, plural s, have, can, go
+cake: { bn: "কেক", say: "কেইক", pos: "noun", example: "This cake is for you." }
+bike: { bn: "সাইকেল", say: "বাইক", pos: "noun", example: "I can ride a bike." }
+home: { bn: "বাড়ি, বাসা", say: "হোম", pos: "noun", example: "I go home at two." }
+cute: { bn: "মিষ্টি, আদুরে", say: "কিউট", pos: "adjective", example: "The little duck is cute." }
+have: { bn: "আছে (আমার, তোমার, আমাদের)", say: "হ্যাভ", pos: "verb", example: "I have a red bag." }
+can: { bn: "পারা", say: "ক্যান", pos: "verb", example: "I can jump." }
+go: { bn: "যাওয়া", say: "গো", pos: "verb", example: "We go to school." }
+# Session 13: This is a ... / That is a ...
+book: { bn: "বই", say: "বুক", pos: "noun", example: "This is my English book." }
+tree: { bn: "গাছ", say: "ট্রি", pos: "noun", example: "That is a mango tree." }
+# Session 14: I am ... / She is ... / I have ... / He has ...
+am: { bn: "হই, আছি (I-এর সাথে)", say: "অ্যাম", pos: "verb", example: "I am ten." }
+has: { bn: "আছে (তার)", say: "হ্যাজ", pos: "verb", example: "She has a kite." }
+happy: { bn: "খুশি", say: "হ্যাপি", pos: "adjective", example: "I am happy today." }
+hungry: { bn: "ক্ষুধার্ত, খিদে পেয়েছে", say: "হাংগ্রি", pos: "adjective", example: "I am hungry. Is lunch ready?" }
+tall: { bn: "লম্বা", say: "টল", pos: "adjective", example: "My father is tall." }
+# Session 15: I can ... / I can't ... and Mim's day
+can't: { bn: "পারি না, পারে না", say: "ক্যান্ট", pos: "verb", example: "I can't swim." }
+jump: { bn: "লাফানো", say: "জাম্প", pos: "verb", example: "I can jump high." }
+swim: { bn: "সাঁতার কাটা", say: "সুইম", pos: "verb", example: "A duck can swim." }
+ride: { bn: "চড়া, চালানো", say: "রাইড", pos: "verb", example: "I ride my bike to school." }
+school: { bn: "স্কুল, বিদ্যালয়", say: "স্কুল", pos: "noun", example: "I go to school in a rickshaw." }
+rickshaw: { bn: "রিকশা", say: "রিকশ", pos: "noun", example: "We go home in a rickshaw." }
+rice: { bn: "ভাত, চাল", say: "রাইস", pos: "noun", example: "I have rice and fish for lunch." }

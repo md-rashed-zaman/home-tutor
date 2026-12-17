@@ -2,10 +2,30 @@
 
 Lessons and handbook pages are plain Markdown files. Add a file, push to GitHub, and Vercel rebuilds the site. Before pushing, run `node scripts/check-content.mjs` (fast, no build).
 
-- Year lessons: `src/content/lessons/day-05-unit-2-our-school-garden-b.md` (one file per teaching day, follows the textbook units)
-- 1-month course: `src/content/course/session-05-i-and-we-every-day.md` (16 sessions, 4 a week, not tied to the textbook)
-- Handbook: `src/content/handbook/<name>.md` (section `plan`, `grammar` or `writing`)
+Content lives in `src/content/<class>/<subject>/<track>/`. For Class 5 English:
+
+- Foundation: `src/content/class-5/english/foundation/session-01-....md` (16 sessions, 4 a week, for a beginner: letters, sounds, first sentences)
+- 1-month course: `src/content/class-5/english/course/session-05-i-and-we-every-day.md` (16 sessions, 4 a week, not tied to the textbook)
+- Year lessons: `src/content/class-5/english/lessons/day-05-unit-2-our-school-garden-b.md` (one file per teaching day, follows the textbook units)
+- Handbook: `src/content/class-5/english/handbook/<name>.md` (section `plan`, `grammar` or `writing`)
 - Word list: `src/data/glossary/*.yaml` (see "Words")
+
+The file name is the last part of the page address: `.../course/session-05-i-and-we-every-day.md` is `/class-5/english/course/session-05-i-and-we-every-day/`.
+
+## Classes, subjects and tracks
+
+`src/data/catalog.ts` lists every class, its subjects and each subject's tracks. Pages, menus and the home page are built from it, so a new subject needs no page code:
+
+1. Add the subject to its class in `catalog.ts`: `id` (folder and URL name, for example `maths`), `name` and `blurb` in Bangla and English, and its `tracks`.
+2. Each track has an `id` (folder name), a `kind` and Bangla/English names:
+   - `sessions`: numbered sessions grouped by week (front matter `session`, `week`). Optional `weeks` (week titles), `goals`, `rules`, `rhythm`.
+   - `lessons`: one file per teaching day (front matter `day`). Optional `rhythm`.
+   - `handbook`: reference pages; list the allowed `sections` (front matter `section`, `order`).
+   - `path: true` puts the track on the subject's learning path (numbered steps, "Next to teach" and the taught count).
+3. Create the folder `src/content/<class>/<subject>/<track>/` and add Markdown files. An empty track shows as "Coming soon" (keep a `.gitkeep` in the folder so git tracks it).
+4. A new class is one more entry at the top level of `catalog`, with its own subjects.
+
+The checker fails on a Markdown file outside a catalog track folder, on a handbook `section` the track does not list, and on a repeated `day` or `session` number within one track.
 
 ## Languages
 
@@ -29,7 +49,7 @@ grammar: Present simple       # optional, main grammar point
 ---
 ```
 
-Course sessions use `session: 5` (1-16) and `week: 2` (1-4) instead of `day` and `unit`. Handbook pages use `section` and `order`. Quote any value that contains a colon.
+Foundation and course sessions use `session: 5` (1-16) and `week: 2` (1-4) instead of `day` and `unit`. Handbook pages use `section` (one of the track's `sections` in the catalog) and `order`. Quote any value that contains a colon.
 
 ## Lesson shape
 
@@ -42,6 +62,8 @@ Every year lesson follows the 90-minute rhythm, one `##` heading per step with m
 5. `## 5. Grammar: <topic> (20 min)`: explanation, board work, exercises
 6. `## 6. Writing: <task> (15 min)`
 7. `## 7. Wrap up and homework (10 min)`
+
+Foundation sessions keep the 90-minute frame in short blocks with a game and a break. Step names that show in Bangla automatically: `Hello and review`, `Sounds and letters`, `Game and break`, `Reading`, `Writing`, `Speaking`, `Wrap up and homework`, for example `## 3. Game and break (10 min)`.
 
 Course sessions: `## 1. Speaking warm-up (10 min)`, `## 2. Words and pronunciation (10 min)`, `## 3. Unseen reading (20 min)`, `## 4. Grammar: <topic> (20 min)`, `## 5. Writing: <task> (20 min)`, `## 6. Wrap up and homework (10 min)`. No textbook step; a textbook page may be optional homework.
 
@@ -67,6 +89,9 @@ Tutor-only callouts are hidden in Student view.
 
 > [!tip]
 > Short teaching tip (tutor only). Needs a [!tip-bn] twin.
+
+> [!more]
+> Extra ideas for this step (tutor only), folded and closed by default, so the step's main note stays 2-4 lines. Needs a [!more-bn] twin.
 
 > [!note]
 > Visible to students too.
@@ -96,7 +121,7 @@ The same text in English.
 </div>
 ```
 
-- `[!answer]` and `[!bn]` become fold-out boxes. Everything outside callouts is visible in both views, so questions and passages the student reads go outside tutor callouts.
+- `[!answer]`, `[!bn]` and `[!more]` become fold-out boxes. The checker warns when a `[!tutor]`, `[!tip]` or `[!more]` has no Bangla twin. Everything outside callouts is visible in both views, so questions and passages the student reads go outside tutor callouts.
 
 ## Words
 

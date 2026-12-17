@@ -1,43 +1,64 @@
 ---
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
-import { getCollection } from 'astro:content';
-const lessons = (await getCollection('lessons')).sort((a, b) => a.data.day - b.data.day);
-const rhythm = [
-  ['কথা বলা আর হোমওয়ার্ক দেখা', 'Speaking warm-up and homework', 10],
-  ['আজকের শব্দ আর উচ্চারণ', 'Words and pronunciation', 10],
-  ['পাঠ্যবই', 'Textbook unit', 15],
-  ['নতুন লেখা পড়া (বইয়ের বাইরে)', 'Unseen reading', 10],
-  ['গ্রামার', 'Grammar', 20],
-  ['লেখা', 'Writing', 15],
-  ['শেষ কথা আর হোমওয়ার্ক', 'Wrap up and homework', 10],
-] as const;
-const first = lessons[0];
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { ArrowRight } from 'lucide-react';
+import { catalog, allTracks } from '../data/catalog';
+import { itemsOf, bnNum } from '../lib/tracks';
+// How many pages each track has, so empty tracks show as "coming soon".
+const counts = Object.fromEntries(await Promise.all(allTracks().map(async (t) => [t.key, (await itemsOf(t)).length])));
+const unit = { sessions: ['সেশন', 'sessions'], lessons: ['দিন', 'days'], handbook: ['পেজ', 'pages'] } as const;
 ---
-<Base title="Class 5 English">
-  <section class="band hero"><div class="wrap grid">
-    <div>
-      <h1>Teach Class 5 English, <span class="mark">one day at a time</span></h1>
-      <p class="t-bn" lang="bn">NCTB-র <b>English For Today, Class 5</b> (২০টি ইউনিট, ২০২৭) অনুযায়ী প্রতিদিনের পাঠ। প্রতিটি দিনে আছে কী বলবেন, বোর্ডে কী লিখবেন, শিক্ষার্থী নিজে মিলিয়ে দেখতে পারে এমন অনুশীলন, উত্তর আর হোমওয়ার্ক। পাঠ্যবই একটি অংশ মাত্র; বাকি সময় কথা বলা, শব্দ, নতুন লেখা পড়া, গ্রামার আর লেখা।</p>
-      <p class="t-en">Daily lessons built on NCTB <b>English For Today, Class 5</b> (20 units, 2027). Each day has what to say, what to write on the board, exercises the student can check herself, answers, and homework. The textbook is one part; the rest is speaking, words, unseen reading, grammar and writing.</p>
-      <p><T bn="ফোন শিক্ষার্থীর হাতে দেওয়ার আগে উপরে ডানে শিক্ষার্থী ভিউ চালু করুন, তাতে শিক্ষকের নোট আর উত্তর লুকিয়ে যাবে।" en="Switch to Student view (top right) to hide tutor notes and answers before handing over the phone." /></p>
-      <a class="course-link" href="/course/"><strong><T bn="১ মাসের কোর্স" en="1-month course" /></strong><span><T bn="১৬টি সেশন, সপ্তাহে ৪টি: কথা বলা, পড়া আর লেখায় মাস শেষে চোখে পড়ার মতো উন্নতি" en="16 sessions, 4 a week: visible progress in speaking, reading and writing in one month" /></span></a>
+<Base title="Home Tutor">
+  <section class="border-b bg-muted/30">
+    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+      <h1 class="max-w-2xl text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
+        <T bn="ঘরে পড়ানোর জন্য প্রতিদিনের পাঠ পরিকল্পনা" en="Lesson plans for teaching at home, one day at a time" />
+      </h1>
+      <p class="mt-4 max-w-2xl text-[17px] text-muted-foreground">
+        <T bn="প্রতিটি পাঠে আছে কী বলবেন, বোর্ডে কী লিখবেন, শিক্ষার্থী নিজে মিলিয়ে দেখতে পারে এমন অনুশীলন, উত্তর আর হোমওয়ার্ক। ফোন শিক্ষার্থীর হাতে দেওয়ার আগে উপরে শিক্ষার্থী ভিউ চালু করুন, তাতে শিক্ষকের নোট আর উত্তর লুকিয়ে যাবে।"
+           en="Every lesson has what to say, what to write on the board, exercises the student can check herself, answers and homework. Switch to Student view at the top before handing over the phone: tutor notes and answers are hidden." />
+      </p>
     </div>
-    <div>
-      {first && <a id="next" class="next" href={`/lessons/${first.id}/`}>
-        <span class="lbl"><T bn="এরপর পড়াবেন" en="Next to teach" /></span>
-        <strong data-next-title>Day {first.data.day}: <T bn={first.data.title_bn} en={first.data.title} /></strong>
-        <span data-next-sub><T bn={first.data.summary_bn} en={first.data.summary} /></span>
-      </a>}
-      <h2 style="color:#fff;font-size:22px"><T bn="প্রতিটি সেশন, ৯০ মিনিট" en="Every session, 90 minutes" /></h2>
-      <ul class="rhythm">{rhythm.map(([bn, en, m]) => <li><div><T bn={bn} en={en} /><i style={`width:${m / 20 * 100}%`}></i></div><em>{m}</em></li>)}</ul>
-    </div>
-  </div></section>
-  <section class="band"><div class="wrap">
-    <h2 style="margin-top:0"><T bn="সারা বছরের পাঠ" en="Lessons for the year" /></h2>
-    <ul class="cards">
-      {lessons.map((l) => <li><a class="card" data-lesson={l.id} href={`/lessons/${l.id}/`}><strong>Day {l.data.day}: <T bn={l.data.title_bn} en={l.data.title} /></strong><small><T bn={l.data.summary_bn} en={l.data.summary} /></small></a></li>)}
-    </ul>
-    <p class="tutor-only" style="color:var(--soft)"><T bn="কোন পাঠ পড়ানো হয়েছে তা শুধু এই ডিভাইসেই সেভ থাকে।" en="Marking a lesson as taught is saved on this device only." /></p>
-  </div></section>
+  </section>
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    {catalog.map((c) => (
+      <section class="mb-12 last:mb-0" aria-labelledby={c.id}>
+        <h2 id={c.id} class="mb-4 text-sm font-medium text-muted-foreground"><T {...c.name} /></h2>
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {c.subjects.map((s) => (
+            <li>
+              <a href={`/${c.id}/${s.id}/`} class="item-card group">
+                <Card className="h-full transition-colors group-hover:bg-muted/50">
+                  <CardHeader>
+                    <CardTitle className="flex items-center justify-between gap-2 text-xl font-semibold">
+                      <T {...s.name} />
+                      <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                    </CardTitle>
+                    <CardDescription className="leading-[1.7]"><T {...s.blurb} /></CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul class="divide-y border-t text-sm">
+                      {s.tracks.map((t) => {
+                        const n = counts[`${c.id}/${s.id}/${t.id}`];
+                        const [ubn, uen] = unit[t.kind];
+                        return (
+                          <li class="flex min-h-10 items-center justify-between gap-3 py-2">
+                            <span><T {...t.name} /></span>
+                            {n ? <span class="text-muted-foreground tabular-nums"><T bn={`${bnNum(n)}টি ${ubn}`} en={`${n} ${uen}`} /></span>
+                               : <Badge variant="outline"><T bn="শীঘ্রই আসছে" en="Coming soon" /></Badge>}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
 </Base>

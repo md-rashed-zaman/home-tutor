@@ -2,7 +2,7 @@
 //  - ```fill / choice / order / rewrite``` code blocks -> interactive exercise placeholders
 //  - ```words``` code block -> word cards (meaning, sound in Bangla script, speaker) from the glossary
 //  - [[word]] or [[word|shown form]] -> tappable word chip with a meaning popup
-//  - > [!tutor] / [!answer] / [!tip] / [!note] / [!board] / [!passage] / [!bn] callouts
+//  - > [!tutor] / [!answer] / [!tip] / [!note] / [!board] / [!passage] / [!bn] / [!more] callouts
 //  - a callout followed by its Bangla twin (> [!tutor-bn]) shows one of the two by site language
 import { TYPES, parse } from '../../public/exercise.js';
 import { lookup } from './glossary.mjs';
@@ -12,6 +12,7 @@ export const bi = (bn, en) => `<span class="t-bn" lang="bn">${bn}</span><span cl
 const TITLES = {
   tutor: ['শিক্ষকের জন্য', 'For the tutor'], answer: ['উত্তর', 'Answers'], tip: ['টিপ', 'Tip'], note: ['নোট', 'Note'],
   board: ['বোর্ডে লিখুন', 'On the board'], passage: ['পড়ার অংশ', 'Reading'], bn: ['বাংলা অর্থ', 'Meaning in Bangla'],
+  more: ['আরও সাহায্য', 'More help'],
 };
 // Standard lesson step names, so "## 3. Unseen reading (20 min)" reads in Bangla too.
 const STEPS = {
@@ -20,6 +21,9 @@ const STEPS = {
   'unseen reading': 'নতুন লেখা পড়া', grammar: 'গ্রামার', writing: 'লেখা', 'wrap up and homework': 'শেষ কথা আর হোমওয়ার্ক',
   'reading check': 'পড়ার পরীক্ষা', 'grammar check': 'গ্রামারের পরীক্ষা', 'writing check': 'লেখার পরীক্ষা',
   'wrap up and parent summary': 'শেষ কথা আর অভিভাবকের জন্য সারাংশ',
+  // foundation track
+  'hello and review': 'হ্যালো আর আগের পড়া', 'sounds and letters': 'ধ্বনি আর অক্ষর', 'game and break': 'খেলা আর বিরতি',
+  reading: 'পড়া', speaking: 'কথা বলা',
 };
 const bnNum = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 function stepHeading(node) {
@@ -31,9 +35,9 @@ function stepHeading(node) {
   node.data = { hProperties: { id: t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') } };
   node.children = [{ type: 'html', value: bi(`${bnNum(m[1])}. ${bn}${rest}${m[4] ? ` (${bnNum(m[4])} মিনিট)` : ''}`, esc(t)) }];
 }
-const TUTOR_ONLY = new Set(['tutor', 'answer', 'tip', 'board']);
-const FOLD = new Set(['answer', 'bn']);
-const SPEAKER = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const TUTOR_ONLY = new Set(['tutor', 'answer', 'tip', 'board', 'more']);
+const FOLD = new Set(['answer', 'bn', 'more']);
+const SPEAKER = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>';
 export const sayBtn = (text, label) => `<button type="button" class="say" data-say="${esc(text)}" aria-label="Listen: ${esc(label ?? text)}" title="Listen">${SPEAKER}</button>`;
 
 // Returns { base, lang } for a callout, or undefined if the blockquote is a plain quote.

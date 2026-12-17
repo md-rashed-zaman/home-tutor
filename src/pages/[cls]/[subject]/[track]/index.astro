@@ -1,0 +1,73 @@
+---
+// A track's own page: intro, Next card and goals for sessions/lessons, then every item (by week or section).
+import Base from '@/layouts/Base.astro';
+import T from '@/components/T.astro';
+import PageHead from '@/components/PageHead.astro';
+import NextCard from '@/components/NextCard.astro';
+import ItemCard from '@/components/ItemCard.astro';
+import Rhythm from '@/components/Rhythm.astro';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Check, FileClock } from 'lucide-react';
+import { allTracks } from '@/data/catalog';
+import { itemsOf, bnNum, type Item } from '@/lib/tracks';
+
+export function getStaticPaths() {
+  return allTracks().map((t) => ({ params: { cls: t.cls.id, subject: t.subject.id, track: t.track.id }, props: { t } }));
+}
+const { t } = Astro.props;
+const { track } = t;
+const items = await itemsOf(t);
+const progress = track.kind !== 'handbook';
+const groups: { id?: string; title?: { bn: string; en: string }; items: Item[] }[] =
+  track.kind === 'sessions' && track.weeks
+    ? track.weeks.map((w, i) => ({ title: { bn: `সপ্তাহ ${bnNum(i + 1)}: ${w.bn}`, en: `Week ${i + 1}: ${w.en}` }, items: items.filter((x) => x.week === i + 1) }))
+    : track.sections
+      ? track.sections.map((s) => ({ id: s.id, title: s, items: items.filter((x) => x.section === s.id) }))
+      : [{ items }];
+const subjectHref = `/${t.cls.id}/${t.subject.id}/`;
+---
+<Base title={`${track.name.en} · ${t.cls.name.en} ${t.subject.name.en}`} description={track.blurb.en} subject={`${t.cls.id}/${t.subject.id}`}>
+  <PageHead crumbs={[{ ...t.cls.name, href: '/' }, { ...t.subject.name, href: subjectHref }]} title={track.name} summary={track.intro ?? track.blurb} />
+  <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+    {items.length === 0 && (
+      <Card className="items-center py-10 text-center">
+        <FileClock className="size-6 text-muted-foreground" />
+        <CardHeader className="w-full"><CardTitle className="text-base"><T bn="এই অংশের পাঠ এখনো লেখা হচ্ছে" en="These sessions are still being written" /></CardTitle></CardHeader>
+        <CardContent className="text-sm text-muted-foreground"><T bn="নিচের লক্ষ্যগুলো দেখে নিন; ততদিন পরের ধাপ দিয়ে শুরু করা যায়।" en="See the goals below; meanwhile you can start with the next step of the path." /></CardContent>
+      </Card>
+    )}
+    {progress && <NextCard item={items[0]} />}
+
+    {(track.goals || track.rhythm) && (
+      <div class="mt-6 grid gap-4">
+        {track.goals && (
+          <Card size="sm">
+            <CardHeader><CardTitle><T bn="শেষে সে যা পারবে" en="By the end she can" /></CardTitle></CardHeader>
+            <CardContent>
+              <ul class="flex flex-col gap-2 text-[15px]">
+                {track.goals.map((g) => <li class="flex gap-2.5"><Check className="mt-1 size-4 shrink-0 text-brand" /><span><T {...g} /></span></li>)}
+              </ul>
+            </CardContent>
+          </Card>
+        )}
+        {track.rhythm && <Rhythm steps={track.rhythm} />}
+      </div>
+    )}
+
+    {track.rules && (
+      <aside class="callout tutor tutor-only mt-6">
+        <p class="ctitle"><T bn="চাপ না দেওয়ার নিয়ম" en="Rules against overload" /></p>
+        <ul>{track.rules.map((r) => <li><T {...r} /></li>)}</ul>
+      </aside>
+    )}
+
+    {groups.map((g) => g.items.length > 0 && (
+      <section class="mt-10" id={g.id}>
+        {g.title && <h2 class="mb-4 text-lg font-semibold tracking-tight"><T {...g.title} /></h2>}
+        <ul class="grid gap-3">
+          {g.items.map((i) => <li><ItemCard item={i} progress={progress} /></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
